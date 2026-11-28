@@ -1,422 +1,359 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Xapture Scanner – MileStone</title>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MileStone – Zigs &amp; Drips and Xapture</title>
+<meta name="description" content="Zigs & Drips is a calm water puzzle game: split the water, mix the colours, fill every cup. Also from MileStone: Xapture, an offline document scanner.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:title" content="Zigs & Drips: Water Puzzle">
+<meta property="og:description" content="Split the water, mix the colours, fill every cup. 200 calm logic puzzles and a new puzzle every day.">
+<meta property="og:image" content="https://slmalkn.github.io/assets/img/og-zigs.jpg">
+<meta property="og:type" content="website">
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+@font-face{font-family:"Baloo 2";src:url("assets/fonts/baloo2.woff") format("woff");font-weight:400 800;font-display:swap}
+:root{
+  --cream:#FFF8EC;--paper:#FFFFFF;--ink:#1B2A4A;--muted:#5B6B86;--line:#EADFCB;
+  --water:#2E8BEA;--water-deep:#1D69BF;--sky:#DCEBFB;--sun:#FFD84D;--coral:#FF7A59;--mint:#2FBF8F;
+  --r:22px;--max:1120px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,.brand,.btn,.pill,.num{font-family:"Baloo 2",system-ui,sans-serif}
+h1{font-weight:800;font-size:clamp(40px,6vw,68px);line-height:1.02;letter-spacing:-.5px}
+h2{font-weight:800;font-size:clamp(30px,4vw,44px);line-height:1.08}
+h3{font-weight:700;font-size:21px;line-height:1.2}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.muted{color:var(--muted)}
+.eyebrow{display:inline-block;font:700 14px/1 "Baloo 2",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--water-deep);margin-bottom:14px}
 
-  :root {
-    --blue: #0d9fff;
-    --blue-dark: #0066cc;
-    --bg: #050d1a;
-    --surface: rgba(13, 159, 255, 0.06);
-    --border: rgba(13, 159, 255, 0.18);
-    --text: #e8f4ff;
-    --muted: #7aaccc;
-  }
+/* nav */
+header{position:sticky;top:0;z-index:20;background:rgba(255,248,236,.92);backdrop-filter:saturate(1.2) blur(6px);border-bottom:1px solid transparent;transition:border-color .2s}
+header.scrolled{border-bottom-color:var(--line)}
+.nav{display:flex;align-items:center;gap:28px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;text-decoration:none}
+.brand svg{width:26px;height:26px}
+.nav nav{display:flex;gap:24px;margin-left:auto}
+.nav nav a{text-decoration:none;font-weight:600;font-size:15px;color:var(--muted)}
+.nav nav a:hover{color:var(--ink)}
+.lang{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 12px;font:700 14px "Baloo 2",sans-serif;color:var(--ink);cursor:pointer}
+.lang:hover{border-color:var(--ink)}
 
-  html { scroll-behavior: smooth; }
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:16px;padding:14px 24px;font-weight:700;font-size:18px;text-decoration:none;border:0;cursor:pointer;transition:transform .12s}
+.btn:active{transform:translateY(2px)}
+.btn-blue{background:var(--water);color:#fff;box-shadow:0 5px 0 var(--water-deep)}
+.btn-blue:hover{background:#3A95F0}
+.btn-ghost{background:var(--paper);color:var(--ink);box-shadow:0 0 0 2px var(--line) inset}
+.btn-ghost:hover{box-shadow:0 0 0 2px var(--ink) inset}
+.btn[aria-disabled=true]{background:var(--paper);color:var(--muted);box-shadow:0 0 0 2px var(--line) inset;cursor:default}
+.btn svg{width:20px;height:20px}
 
-  body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    overflow-x: hidden;
-  }
+/* hero */
+.hero{position:relative;overflow:hidden;padding:56px 0 0}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.hero p.lead{font-size:20px;color:var(--muted);max-width:30ch;margin:20px 0 30px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.hero .note{font-size:14px;color:var(--muted);margin-top:16px}
+.app-id{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.app-id img{width:56px;height:56px;border-radius:14px;box-shadow:0 2px 0 rgba(27,42,74,.12)}
+.app-id b{font:800 20px/1.1 "Baloo 2",sans-serif;display:block}
+.app-id span{font-size:14px;color:var(--muted)}
+.stage{position:relative;height:620px}
+.blob{position:absolute;inset:40px -60px -40px 10px;background:var(--sky);border-radius:46% 54% 40% 60%/55% 45% 55% 45%}
+.drop{position:absolute;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--water)}
+.phone{position:absolute;left:50%;top:10px;width:300px;transform:translateX(-50%) rotate(3deg);background:var(--ink);padding:10px;border-radius:44px;box-shadow:0 24px 40px -18px rgba(27,42,74,.45)}
+.phone img{border-radius:34px;aspect-ratio:9/16;object-fit:cover;width:100%}
+.phone.back{left:18%;top:70px;width:240px;transform:translateX(-50%) rotate(-7deg);opacity:.98}
+.chip{position:absolute;background:var(--paper);border-radius:16px;padding:10px 14px;box-shadow:0 8px 18px -10px rgba(27,42,74,.35);font:700 15px "Baloo 2",sans-serif;display:flex;gap:8px;align-items:center}
+.chip .star{color:#F5B800}
+.wave{display:block;width:100%;height:90px;margin-top:-10px}
 
-  /* ── Background ── */
-  .bg-grid {
-    position: fixed; inset: 0; z-index: 0;
-    background-image:
-      linear-gradient(rgba(13,159,255,.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(13,159,255,.04) 1px, transparent 1px);
-    background-size: 48px 48px;
-  }
-  .bg-glow {
-    position: fixed; top: -20%; left: 50%; transform: translateX(-50%);
-    width: 800px; height: 500px;
-    background: radial-gradient(ellipse at center, rgba(13,159,255,.18) 0%, transparent 70%);
-    pointer-events: none; z-index: 0;
-  }
+/* sections */
+section{padding:90px 0}
+.sec-head{max-width:640px;margin-bottom:44px}
+.sec-head p{font-size:19px;margin-top:14px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.step{background:var(--paper);border-radius:var(--r);padding:28px;border:1.5px solid var(--line)}
+.num{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--sun);font-weight:800;font-size:20px;margin-bottom:16px}
+.step p{color:var(--muted);margin-top:8px}
 
-  /* ── Nav ── */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 20px 60px;
-    background: rgba(5,13,26,.7);
-    backdrop-filter: blur(14px);
-    border-bottom: 1px solid var(--border);
-  }
-  .nav-logo {
-    display: flex; align-items: center; gap: 12px;
-  }
-  .nav-logo img {
-    width: 36px; height: 36px; border-radius: 8px;
-  }
-  .nav-logo span {
-    font-family: 'Orbitron', monospace;
-    font-size: 18px; font-weight: 800;
-    background: linear-gradient(90deg, #fff 0%, var(--blue) 100%);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  }
-  .nav-cta {
-    font-size: 13px; font-weight: 500;
-    background: var(--blue);
-    color: #fff; text-decoration: none;
-    padding: 10px 22px; border-radius: 8px;
-    transition: opacity .2s;
-  }
-  .nav-cta:hover { opacity: .85; }
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.feat{padding:26px;border-radius:var(--r);background:var(--paper);border:1.5px solid var(--line)}
+.feat .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;margin-bottom:16px}
+.feat .ic svg{width:24px;height:24px}
+.feat p{color:var(--muted);margin-top:8px;font-size:16px}
 
-  /* ── Hero ── */
-  .hero {
-    position: relative; z-index: 1;
-    min-height: 100vh;
-    display: flex; flex-direction: column;
-    align-items: center; justify-content: center;
-    text-align: center;
-    padding: 120px 24px 80px;
-  }
-  .hero-badge {
-    display: inline-flex; align-items: center; gap: 8px;
-    font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase;
-    color: var(--blue);
-    border: 1px solid var(--border);
-    background: var(--surface);
-    padding: 6px 16px; border-radius: 99px;
-    margin-bottom: 32px;
-    animation: fadeUp .6s ease both;
-  }
-  .hero-badge .dot { width: 6px; height: 6px; background: var(--blue); border-radius: 50%; animation: pulse 1.5s ease-in-out infinite; }
+.shots{display:grid;grid-template-columns:repeat(7,1fr);gap:14px;padding:6px 24px 26px;max-width:var(--max);margin:0 auto}
+.shots img{width:100%;height:auto;border-radius:20px;scroll-snap-align:start;box-shadow:0 12px 24px -16px rgba(27,42,74,.5)}
+.shots::-webkit-scrollbar{height:8px}.shots::-webkit-scrollbar-thumb{background:var(--line);border-radius:8px}
 
-  .hero h1 {
-    font-family: 'Orbitron', monospace;
-    font-size: clamp(36px, 6vw, 72px);
-    font-weight: 800;
-    line-height: 1.1;
-    letter-spacing: -.02em;
-    animation: fadeUp .7s .1s ease both;
-  }
-  .hero h1 span {
-    background: linear-gradient(135deg, var(--blue) 0%, #60d0ff 100%);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  }
-  .hero p {
-    margin-top: 24px;
-    font-size: 17px; font-weight: 300; color: var(--muted); max-width: 480px;
-    line-height: 1.7;
-    animation: fadeUp .7s .2s ease both;
-  }
-  .hero-actions {
-    display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;
-    margin-top: 40px;
-    animation: fadeUp .7s .3s ease both;
-  }
-  .btn-primary {
-    display: inline-flex; align-items: center; gap: 10px;
-    background: var(--blue); color: #fff;
-    font-size: 15px; font-weight: 500;
-    padding: 14px 28px; border-radius: 10px; text-decoration: none;
-    transition: transform .2s, box-shadow .2s;
-    box-shadow: 0 0 32px rgba(13,159,255,.35);
-  }
-  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 48px rgba(13,159,255,.5); }
-  .btn-primary svg { width: 18px; height: 18px; }
+.daily{background:var(--sun);border-radius:32px;padding:56px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+.daily p{font-size:19px;margin-top:12px;max-width:42ch}
+.streak{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;max-width:380px}
+.streak span{height:64px;border-radius:14px;background:rgba(255,255,255,.65);display:grid;place-items:center;font:800 15px "Baloo 2",sans-serif}
+.streak span.on{background:var(--ink);color:var(--sun)}
 
-  .btn-ghost {
-    display: inline-flex; align-items: center; gap: 8px;
-    border: 1px solid var(--border); color: var(--text);
-    font-size: 15px; font-weight: 400;
-    padding: 14px 28px; border-radius: 10px; text-decoration: none;
-    background: var(--surface);
-    transition: border-color .2s, background .2s;
-  }
-  .btn-ghost:hover { border-color: var(--blue); background: rgba(13,159,255,.1); }
+/* xapture */
+.alt{background:var(--paper);border-top:1.5px solid var(--line);border-bottom:1.5px solid var(--line)}
+.xgrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.xcard{background:#0F2236;color:#fff;border-radius:32px;padding:36px;position:relative;overflow:hidden}
+.xcard .doc{background:#fff;border-radius:14px;height:250px;margin-top:26px;position:relative;padding:22px}
+.xcard .doc i{display:block;height:10px;border-radius:6px;background:#E3E8EF;margin-bottom:12px}
+.xcard .corner{position:absolute;width:26px;height:26px;border:4px solid #3BD68A}
+.xcard .c1{top:-8px;left:-8px;border-right:0;border-bottom:0;border-radius:8px 0 0 0}
+.xcard .c2{top:-8px;right:-8px;border-left:0;border-bottom:0;border-radius:0 8px 0 0}
+.xcard .c3{bottom:-8px;left:-8px;border-right:0;border-top:0;border-radius:0 0 0 8px}
+.xcard .c4{bottom:-8px;right:-8px;border-left:0;border-top:0;border-radius:0 0 8px 0}
+.xcard .tag{display:inline-block;background:#3BD68A;color:#0F2236;border-radius:8px;padding:4px 10px;font:700 13px "Baloo 2",sans-serif}
+.xcard .sig{position:absolute;right:26px;bottom:22px;font:italic 600 26px Georgia,serif;color:#1D69BF;transform:rotate(-6deg)}
+.xhead{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.xhead img{width:56px;height:56px;border-radius:14px;background:#eee}
+.xlist{list-style:none;margin:24px 0 30px;display:grid;grid-template-columns:1fr 1fr;gap:14px 24px}
+.xlist li{padding-left:30px;position:relative}
+.xlist li::before{content:"";position:absolute;left:0;top:7px;width:16px;height:16px;border-radius:5px;background:var(--mint)}
+.xlist b{display:block;font-weight:700}
+.xlist span{color:var(--muted);font-size:15px}
 
-  /* ── Phone Mockup ── */
-  .phone-wrap {
-    position: relative; margin-top: 72px;
-    animation: fadeUp .8s .4s ease both;
-  }
-  .phone {
-    width: 220px;
-    background: linear-gradient(160deg, #1a2a40, #0b1629);
-    border: 1.5px solid var(--border);
-    border-radius: 36px;
-    padding: 16px 12px;
-    box-shadow: 0 32px 80px rgba(0,0,0,.6), 0 0 60px rgba(13,159,255,.15);
-    position: relative;
-    overflow: hidden;
-  }
-  .phone::before {
-    content: '';
-    position: absolute; top: 0; left: 50%; transform: translateX(-50%);
-    width: 80px; height: 8px;
-    background: #0a1526;
-    border-radius: 0 0 10px 10px;
-    z-index: 2;
-  }
-  .phone-screen {
-    background: #0a1c33;
-    border-radius: 24px;
-    min-height: 380px;
-    display: flex; flex-direction: column;
-    align-items: center; justify-content: center;
-    gap: 16px;
-    padding: 20px;
-    position: relative;
-    overflow: hidden;
-  }
-  .phone-screen::before {
-    content: '';
-    position: absolute; top: -30px; left: -30px;
-    width: 120px; height: 120px;
-    background: radial-gradient(circle, rgba(13,159,255,.25), transparent 70%);
-  }
-  .scan-icon {
-    width: 64px; height: 64px;
-    border: 2px solid var(--blue);
-    border-radius: 16px;
-    display: flex; align-items: center; justify-content: center;
-    position: relative;
-  }
-  .scan-icon svg { width: 32px; height: 32px; color: var(--blue); }
-  .scan-line {
-    position: absolute; top: 30%; left: 0; right: 0; height: 2px;
-    background: linear-gradient(90deg, transparent, var(--blue), transparent);
-    animation: scan 2s ease-in-out infinite;
-  }
-  .phone-label { font-size: 11px; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
-  .phone-doc {
-    width: 100%; background: rgba(255,255,255,.05);
-    border: 1px solid var(--border); border-radius: 10px;
-    padding: 10px 12px;
-    display: flex; align-items: center; gap: 10px;
-  }
-  .doc-icon { width: 28px; height: 36px; background: var(--blue); border-radius: 4px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 9px; color: #fff; font-weight: 700; }
-  .doc-lines { flex: 1; }
-  .doc-line { height: 5px; border-radius: 3px; background: rgba(255,255,255,.15); margin-bottom: 4px; }
-  .doc-line:nth-child(2) { width: 70%; }
-  .doc-line:nth-child(3) { width: 50%; margin-bottom: 0; }
+/* faq + contact */
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+details{background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:18px 22px}
+summary{cursor:pointer;font:700 18px "Baloo 2",sans-serif;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;line-height:1;color:var(--water)}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin-top:10px;font-size:16px}
+.contact{background:var(--ink);color:#fff;border-radius:32px;padding:52px;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+.contact p{color:#B9C4D8;margin-top:8px}
+.contact a.mail{font:800 24px "Baloo 2",sans-serif;color:var(--sun);text-decoration:none}
+footer{padding:40px 0 50px;font-size:14px;color:var(--muted)}
+footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+footer a{color:var(--muted)}
 
-  /* ── Features ── */
-  .section {
-    position: relative; z-index: 1;
-    padding: 100px 24px;
-    max-width: 1100px; margin: 0 auto;
-  }
-  .section-label {
-    font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
-    color: var(--blue); margin-bottom: 16px; font-weight: 500;
-  }
-  .section-title {
-    font-family: 'Orbitron', monospace;
-    font-size: clamp(24px, 4vw, 42px);
-    font-weight: 800; line-height: 1.15;
-    margin-bottom: 56px;
-  }
-  .features-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 20px;
-  }
-  .feature-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 28px;
-    transition: border-color .3s, transform .3s;
-  }
-  .feature-card:hover { border-color: var(--blue); transform: translateY(-4px); }
-  .feature-icon {
-    width: 44px; height: 44px;
-    background: rgba(13,159,255,.12);
-    border-radius: 12px;
-    display: flex; align-items: center; justify-content: center;
-    margin-bottom: 18px;
-    color: var(--blue);
-  }
-  .feature-icon svg { width: 22px; height: 22px; }
-  .feature-card h3 { font-size: 16px; font-weight: 500; margin-bottom: 8px; }
-  .feature-card p { font-size: 14px; color: var(--muted); line-height: 1.6; }
-
-  /* ── CTA Banner ── */
-  .cta-banner {
-    position: relative; z-index: 1;
-    margin: 0 24px 100px;
-    max-width: 900px;
-    margin-left: auto; margin-right: auto;
-    background: linear-gradient(135deg, rgba(13,159,255,.12), rgba(0,50,100,.2));
-    border: 1px solid var(--border);
-    border-radius: 24px;
-    padding: 60px 48px;
-    text-align: center;
-    overflow: hidden;
-  }
-  .cta-banner::before {
-    content: '';
-    position: absolute; top: -60px; right: -60px;
-    width: 250px; height: 250px;
-    background: radial-gradient(circle, rgba(13,159,255,.2), transparent 70%);
-  }
-  .cta-banner h2 {
-    font-family: 'Orbitron', monospace;
-    font-size: clamp(22px, 3.5vw, 38px);
-    font-weight: 800; margin-bottom: 16px;
-  }
-  .cta-banner p { color: var(--muted); font-size: 15px; margin-bottom: 32px; }
-
-  /* ── Footer ── */
-  footer {
-    position: relative; z-index: 1;
-    border-top: 1px solid var(--border);
-    padding: 32px 60px;
-    display: flex; align-items: center; justify-content: space-between;
-    flex-wrap: wrap; gap: 16px;
-  }
-  footer span { font-size: 13px; color: var(--muted); }
-
-  /* ── Animations ── */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(24px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-  @keyframes pulse {
-    0%, 100% { opacity: 1; } 50% { opacity: .3; }
-  }
-  @keyframes scan {
-    0%, 100% { top: 20%; } 50% { top: 75%; }
-  }
-
-  @media (max-width: 600px) {
-    nav { padding: 16px 20px; }
-    footer { padding: 24px 20px; justify-content: center; text-align: center; }
-    .cta-banner { padding: 40px 24px; }
-  }
+@media (max-width:900px){
+  .shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}
+  .shots img{width:200px;flex:0 0 auto}
+  .nav nav{display:none}
+  .hero-grid,.xgrid,.daily{grid-template-columns:1fr}
+  .stage{height:520px}
+  .steps,.features{grid-template-columns:1fr 1fr}
+  .faq{grid-template-columns:1fr}
+  .daily,.contact{padding:36px}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .steps,.features,.xlist{grid-template-columns:1fr}
+  .stage{height:470px}
+  .phone{width:250px}.phone.back{display:none}
+  .chip{font-size:13px}
+  section{padding:64px 0}
+}
 </style>
 </head>
 <body>
 
-<div class="bg-grid"></div>
-<div class="bg-glow"></div>
-
-<!-- NAV -->
-<nav>
-  <div class="nav-logo">
-    <!-- Logo image: replace src with actual logo path or base64 -->
-    <img src="https://play-lh.googleusercontent.com/Fj70lLTBrk2tpfEGNDnNsE6VxlXRx3yL8kOPGkVdRXb_nBlN0-c8A0vKPi0R4lSEbQ=s96" alt="MileStone Logo" onerror="this.style.display='none'" />
-    <span>MileStone</span>
-  </div>
-  <a href="https://play.google.com/store/apps/details?id=com.xapture.docscanner" target="_blank" class="nav-cta">İndir</a>
-</nav>
-
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-badge">
-    <span class="dot"></span>
-    Google Play'de Mevcut
-  </div>
-  <h1>Belgelerinizi<br/><span>Anında Tarayın</span></h1>
-  <p>Xapture Scanner ile kağıt belgelerinizi saniyeler içinde dijital formata dönüştürün. Hızlı, temiz ve güvenilir.</p>
-  <div class="hero-actions">
-    <a href="https://play.google.com/store/apps/details?id=com.xapture.docscanner" target="_blank" class="btn-primary">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.18 23.15c.33.18.7.2 1.04.06l11.65-6.73-2.52-2.52-10.17 9.19zm-1.18-19.3v16.3c0 .5.14.93.4 1.25l.07.07 9.13-9.13v-.21L2.47 2.8l-.07.07c-.26.32-.4.75-.4 1.25v-.27zM19.37 8.6l-2.48-1.43-2.82 2.83 2.82 2.82 2.5-1.44c.71-.41.71-1.37-.02-1.78zM4.22.85L15.87 7.58l-2.52 2.52L3.18.91C3.5.77 3.88.79 4.22.85z"/></svg>
-      Google Play'den İndir
+<header id="top">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="MileStone">
+      <svg viewBox="0 0 26 26" aria-hidden="true"><path d="M13 2C9 8 5 12 5 16.5A8 8 0 0 0 21 16.5C21 12 17 8 13 2Z" fill="#2E8BEA"/><circle cx="10" cy="17" r="2.2" fill="#fff"/></svg>
+      MileStone
     </a>
-    <a href="#features" class="btn-ghost">Özellikleri Keşfet</a>
+    <nav>
+      <a href="#zigs" data-i18n="nav_zigs">Zigs &amp; Drips</a>
+      <a href="#xapture">Xapture</a>
+      <a href="#faq" data-i18n="nav_faq">FAQ</a>
+      <a href="#contact" data-i18n="nav_contact">Contact</a>
+    </nav>
+    <button class="lang" id="langBtn" type="button" aria-label="Language">TR</button>
   </div>
+</header>
 
-  <!-- Phone Mockup -->
-  <div class="phone-wrap">
-    <div class="phone">
-      <div class="phone-screen">
-        <div class="scan-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="3" y="3" width="7" height="7" rx="1"/>
-            <rect x="14" y="3" width="7" height="7" rx="1"/>
-            <rect x="3" y="14" width="7" height="7" rx="1"/>
-            <path d="M14 14h1v1m4-1v1h-1m0 4h1v-1m-4 0v1h1"/>
-          </svg>
-          <div class="scan-line"></div>
-        </div>
-        <div class="phone-label">Belge Algılandı</div>
-        <div class="phone-doc">
-          <div class="doc-icon">PDF</div>
-          <div class="doc-lines">
-            <div class="doc-line"></div>
-            <div class="doc-line"></div>
-            <div class="doc-line"></div>
-          </div>
-        </div>
-        <div class="phone-doc">
-          <div class="doc-icon" style="background:#22c55e;">JPG</div>
-          <div class="doc-lines">
-            <div class="doc-line"></div>
-            <div class="doc-line"></div>
-            <div class="doc-line"></div>
-          </div>
-        </div>
+<main>
+<!-- HERO: Zigs & Drips -->
+<div class="hero" id="zigs">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="app-id">
+        <img src="assets/img/zigs-icon.webp" alt="Zigs &amp; Drips icon" width="56" height="56">
+        <div><b>Zigs &amp; Drips</b><span data-i18n="hero_tag">New puzzle game for Android</span></div>
       </div>
+      <h1 data-i18n="hero_h1">Split the water. Fill every cup.</h1>
+      <p class="lead" data-i18n="hero_lead">A calm logic puzzle about halves, quarters and colours. Place splitters and ramps, open the tap and watch your plan land.</p>
+      <div class="ctas">
+        <a class="btn btn-blue" id="zigsPlay" href="https://play.google.com/store/apps/details?id=com.slmalkn.waterpuzzle" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>
+          <span data-i18n="cta_play">Get it on Google Play</span>
+        </a>
+        <a class="btn btn-ghost" href="#how" data-i18n="cta_how">How it plays</a>
+      </div>
+      <p class="note" id="zigsNote" data-i18n="hero_note">Free to play. 200 levels, no timer.</p>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <div class="blob"></div>
+      <div class="drop" style="width:34px;height:34px;left:4%;top:14%"></div>
+      <div class="drop" style="width:18px;height:18px;right:2%;top:64%;background:var(--coral)"></div>
+      <div class="drop" style="width:22px;height:22px;left:12%;bottom:12%;background:var(--sun)"></div>
+      <div class="phone back"><img src="assets/img/zigs-play.webp" alt="" loading="lazy"></div>
+      <div class="phone"><img src="assets/img/zigs-hero.webp" alt="Zigs &amp; Drips level"></div>
+      <div class="chip" style="right:-6px;top:120px"><span class="star">★★★</span> <span data-i18n="chip_first">First try!</span></div>
+      <div class="chip" style="left:0;bottom:70px">💧 <span data-i18n="chip_cups">8 / 8 cups full</span></div>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 240 90, 480 0, 720 40 S 1200 80, 1440 30 L1440 90 L0 90 Z" fill="#FFFFFF"/></svg>
+</div>
+
+<!-- HOW IT PLAYS -->
+<section id="how" style="background:#fff;padding-top:40px">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow" data-i18n="how_eyebrow">How it plays</span>
+      <h2 data-i18n="how_h2">Plan first. Then release the water.</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3 data-i18n="s1_t">Place the pieces</h3><p data-i18n="s1_p">A splitter cuts a stream into two equal halves. A ramp slides it left or right.</p></div>
+      <div class="step"><div class="num">2</div><h3 data-i18n="s2_t">Open the tap</h3><p data-i18n="s2_p">Watch the water fall, split, mix and pour. Blue and yellow make green in the cup.</p></div>
+      <div class="step"><div class="num">3</div><h3 data-i18n="s3_t">Fill every cup exactly</h3><p data-i18n="s3_p">Not a drop more, not a drop less. Solve it on the first try for three stars.</p></div>
     </div>
   </div>
 </section>
 
 <!-- FEATURES -->
-<section class="section" id="features">
-  <div class="section-label">Özellikler</div>
-  <div class="section-title">Güçlü. Hızlı.<br/>Kullanımı Kolay.</div>
-  <div class="features-grid">
-    <div class="feature-card">
-      <div class="feature-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3l18 18M10.5 10.677A2 2 0 0013.5 13.5"/><path d="M7.362 7.561C5.68 8.74 4.279 10.42 3 12c1.889 2.991 5.282 6 9 6 1.55 0 3.043-.523 4.395-1.35M12 6c3.796 0 7.143 2.991 9 6a15.66 15.66 0 01-1.078 1.5"/><path d="M12 6V3m0 18v-3"/></svg>
-      </div>
-      <h3>Akıllı Belge Algılama</h3>
-      <p>Kamera otomatik olarak belgeyi algılar ve çerçeveler. Mükemmel tarama, her seferinde.</p>
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow" data-i18n="feat_eyebrow">Inside the game</span>
+      <h2 data-i18n="feat_h2">Small puzzles, big “aha!”</h2>
     </div>
-    <div class="feature-card">
-      <div class="feature-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-      </div>
-      <h3>PDF & Görsel Dışa Aktarma</h3>
-      <p>Taradığınız belgeleri PDF veya yüksek çözünürlüklü görsel olarak kaydedin ve paylaşın.</p>
-    </div>
-    <div class="feature-card">
-      <div class="feature-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-      </div>
-      <h3>Gizliliğiniz Önceliğimiz</h3>
-      <p>Tüm işlemler cihazınızda gerçekleşir. Belgeleriniz asla sunuculara gönderilmez.</p>
-    </div>
-    <div class="feature-card">
-      <div class="feature-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>
-      </div>
-      <h3>Çoklu Sayfa Desteği</h3>
-      <p>Birden fazla sayfayı tek bir dosyada birleştirin. Belgelerinizi düzenli tutun.</p>
+    <div class="features">
+      <div class="feat"><div class="ic" style="background:#DCEBFB"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z M4 10h16 M10 10v9" stroke="#1D69BF" stroke-width="2" fill="none" stroke-linejoin="round"/></svg></div><h3 data-i18n="f1_t">200 levels, 7 chapters</h3><p data-i18n="f1_p">From simple halves to layered brain teasers.</p></div>
+      <div class="feat"><div class="ic" style="background:#FFF1C2"><svg viewBox="0 0 24 24"><circle cx="9" cy="10" r="5" fill="#FFD84D"/><circle cx="15" cy="10" r="5" fill="#2E8BEA" opacity=".85"/><circle cx="12" cy="15" r="5" fill="#FF7A59" opacity=".75"/></svg></div><h3 data-i18n="f2_t">9 mechanics</h3><p data-i18n="f2_p">Colours, sponges, gates, seesaws, filters, heaters and overflow cups, one at a time.</p></div>
+      <div class="feat"><div class="ic" style="background:#FFE3D9"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3" stroke="#E55B3A" stroke-width="2" fill="none"/><path d="M4 10h16M9 3v4M15 3v4" stroke="#E55B3A" stroke-width="2"/></svg></div><h3 data-i18n="f3_t">Daily Puzzle</h3><p data-i18n="f3_p">A new puzzle every day, a streak to keep and coins to collect.</p></div>
+      <div class="feat"><div class="ic" style="background:#D7F4E9"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" stroke="#1F9A71" stroke-width="2" fill="none"/><path d="M12 8v4l3 2" stroke="#1F9A71" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div><h3 data-i18n="f4_t">No timer, no stress</h3><p data-i18n="f4_p">Think as long as you like. Hints and a flow preview when you are stuck.</p></div>
+      <div class="feat"><div class="ic" style="background:#E9E4F7"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 0 1 14 0" stroke="#5B4BB0" stroke-width="2" fill="none"/><path d="M4 18L20 6" stroke="#5B4BB0" stroke-width="2"/></svg></div><h3 data-i18n="f5_t">Play offline</h3><p data-i18n="f5_p">The puzzles work without a connection. One hand, portrait.</p></div>
+      <div class="feat"><div class="ic" style="background:#DCEBFB"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" stroke="#1D69BF" stroke-width="2" fill="none"/><path d="M4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16" stroke="#1D69BF" stroke-width="2" fill="none"/></svg></div><h3 data-i18n="f6_t">Six languages</h3><p>English, Türkçe, Deutsch, Español, Français, Português.</p></div>
     </div>
   </div>
 </section>
 
-<!-- CTA BANNER -->
-<div class="cta-banner">
-  <h2>Hemen Başlayın</h2>
-  <p>Xapture Scanner'ı ücretsiz indirin ve belgelerinizi dijital dünyaya taşıyın.</p>
-  <a href="https://play.google.com/store/apps/details?id=com.xapture.docscanner" target="_blank" class="btn-primary">
-    <svg viewBox="0 0 24 24" fill="currentColor" style="width:18px;height:18px"><path d="M3.18 23.15c.33.18.7.2 1.04.06l11.65-6.73-2.52-2.52-10.17 9.19zm-1.18-19.3v16.3c0 .5.14.93.4 1.25l.07.07 9.13-9.13v-.21L2.47 2.8l-.07.07c-.26.32-.4.75-.4 1.25v-.27zM19.37 8.6l-2.48-1.43-2.82 2.83 2.82 2.82 2.5-1.44c.71-.41.71-1.37-.02-1.78zM4.22.85L15.87 7.58l-2.52 2.52L3.18.91C3.5.77 3.88.79 4.22.85z"/></svg>
-    Google Play'den İndir
-  </a>
-</div>
+<!-- SCREENSHOTS -->
+<div class="shots" id="shots" aria-label="Screenshots"></div>
 
-<!-- FOOTER -->
+<!-- DAILY -->
+<section style="padding-top:60px">
+  <div class="wrap">
+    <div class="daily">
+      <div>
+        <span class="eyebrow" style="color:var(--ink)" data-i18n="daily_eyebrow">New</span>
+        <h2 data-i18n="daily_h2">A new puzzle every day</h2>
+        <p data-i18n="daily_p">The Daily Puzzle only uses mechanics you have already learned. Solve it, keep your streak going and collect coins.</p>
+      </div>
+      <div class="streak" aria-hidden="true">
+        <span class="on">1</span><span class="on">2</span><span class="on">3</span><span class="on">4</span><span>5</span><span>6</span><span>7</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- XAPTURE -->
+<section class="alt" id="xapture">
+  <div class="wrap xgrid">
+    <div class="xcard" aria-hidden="true">
+      <span class="tag" data-i18n="x_detected">Document detected</span>
+      <div class="doc">
+        <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
+        <i style="width:62%"></i><i style="width:88%"></i><i style="width:80%"></i><i style="width:92%"></i><i style="width:54%"></i><i style="width:76%"></i>
+        <span class="sig">S. Alkan</span>
+      </div>
+    </div>
+    <div>
+      <span class="eyebrow" data-i18n="x_eyebrow">Also from MileStone</span>
+      <div class="xhead">
+        <img src="https://play-lh.googleusercontent.com/Cvvw5wFedKvY-c3t8UuxC_d6n0MAttignAaHwvmY7zoQCK4XdJqMxz1Ye_k3fhAL3gTcRmpiUnOjiHTvrjUQsg=w112-h112-rw" alt="Xapture icon" width="56" height="56" loading="lazy" onerror="this.style.visibility='hidden'">
+        <h2 style="font-size:clamp(28px,3.4vw,38px)">Xapture: PDF Scanner &amp; OCR</h2>
+      </div>
+      <p class="muted" style="font-size:19px" data-i18n="x_lead">Turn your phone into a document scanner that works completely offline. No cloud, no account.</p>
+      <ul class="xlist">
+        <li><b data-i18n="x1_t">Smart scanning</b><span data-i18n="x1_p">Edge detection, perspective fix and filters.</span></li>
+        <li><b data-i18n="x2_t">Offline OCR</b><span data-i18n="x2_p">Copy text from any scan, on the device.</span></li>
+        <li><b data-i18n="x3_t">ID card mode</b><span data-i18n="x3_p">Both sides of a card on one page.</span></li>
+        <li><b data-i18n="x4_t">Digital signature</b><span data-i18n="x4_p">Sign PDFs right on the screen.</span></li>
+      </ul>
+      <a class="btn btn-blue" href="https://play.google.com/store/apps/details?id=com.xapture.docscanner" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>
+        <span data-i18n="cta_play">Get it on Google Play</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow" data-i18n="faq_eyebrow">Questions</span><h2 data-i18n="faq_h2">Good to know</h2></div>
+    <div class="faq">
+      <details><summary data-i18n="q1">Is Zigs &amp; Drips free?</summary><p data-i18n="a1">Yes. It is free to play with ads. Optional purchases remove the ads between levels or add coins.</p></details>
+      <details><summary data-i18n="q2">Do I need an internet connection?</summary><p data-i18n="a2">No. The puzzles work offline. Ads and purchases need a connection.</p></details>
+      <details><summary data-i18n="q3">Which devices are supported?</summary><p data-i18n="a3">Android phones and tablets running Android 7.0 or newer.</p></details>
+      <details><summary data-i18n="q4">What data does the game collect?</summary><p><span data-i18n="a4">Progress is stored on your device. Ads and analytics are handled by Google services; see the</span> <a href="zigs-and-drips/privacy.html" data-i18n="privacy_link">privacy policy</a>.</p></details>
+      <details><summary data-i18n="q5">Does Xapture upload my documents?</summary><p data-i18n="a5">No. Scanning, OCR and signing happen on your phone. Nothing is sent to a server.</p></details>
+      <details><summary data-i18n="q6">I found a bug or have an idea.</summary><p data-i18n="a6">Great! Use “Send feedback” in the game's settings or write to the address below.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="padding-top:20px">
+  <div class="wrap">
+    <div class="contact">
+      <div><h2 style="font-size:clamp(26px,3.2vw,36px)" data-i18n="c_h2">Say hello</h2><p data-i18n="c_p">Support, feedback and business questions.</p></div>
+      <a class="mail" href="mailto:milescodelab@gmail.com">milescodelab@gmail.com</a>
+    </div>
+  </div>
+</section>
+</main>
+
 <footer>
-  <span>© 2025 MileStone. Tüm hakları saklıdır.</span>
-  <span style="color:var(--blue);">Xapture Scanner</span>
+  <div class="wrap row">
+    <span>© 2026 MileStone · Selim Alkan</span>
+    <span><a href="zigs-and-drips/privacy.html" data-i18n="f_zpriv">Zigs &amp; Drips privacy</a> · <a href="https://sites.google.com/view/xapturescannerprivacypolicy/ana-sayfa" rel="noopener" data-i18n="f_xpriv">Xapture privacy</a></span>
+  </div>
 </footer>
 
+<script>
+// Set to true once Zigs & Drips is public on Google Play.
+const ZIGS_LIVE = true;
+
+const T = {
+ en:{nav_zigs:"Zigs & Drips",nav_faq:"FAQ",nav_contact:"Contact",hero_tag:"New puzzle game for Android",hero_h1:"Split the water. Fill every cup.",hero_lead:"A calm logic puzzle about halves, quarters and colours. Place splitters and ramps, open the tap and watch your plan land.",cta_play:"Get it on Google Play",cta_soon:"Coming soon to Google Play",cta_how:"How it plays",hero_note:"Free to play. 200 levels, no timer.",hero_note_soon:"In closed testing now. Launching on Google Play soon.",chip_first:"First try!",chip_cups:"All cups full",how_eyebrow:"How it plays",how_h2:"Plan first. Then release the water.",s1_t:"Place the pieces",s1_p:"A splitter cuts a stream into two equal halves. A ramp slides it left or right.",s2_t:"Open the tap",s2_p:"Watch the water fall, split, mix and pour. Blue and yellow make green in the cup.",s3_t:"Fill every cup exactly",s3_p:"Not a drop more, not a drop less. Solve it on the first try for three stars.",feat_eyebrow:"Inside the game",feat_h2:"Small puzzles, big “aha!”",f1_t:"200 levels, 7 chapters",f1_p:"From simple halves to layered brain teasers.",f2_t:"9 mechanics",f2_p:"Colours, sponges, gates, seesaws, filters, heaters and overflow cups, one at a time.",f3_t:"Daily Puzzle",f3_p:"A new puzzle every day, a streak to keep and coins to collect.",f4_t:"No timer, no stress",f4_p:"Think as long as you like. Hints and a flow preview when you are stuck.",f5_t:"Play offline",f5_p:"The puzzles work without a connection. One hand, portrait.",f6_t:"Six languages",daily_eyebrow:"New",daily_h2:"A new puzzle every day",daily_p:"The Daily Puzzle only uses mechanics you have already learned. Solve it, keep your streak going and collect coins.",x_detected:"Document detected",x_eyebrow:"Also from MileStone",x_lead:"Turn your phone into a document scanner that works completely offline. No cloud, no account.",x1_t:"Smart scanning",x1_p:"Edge detection, perspective fix and filters.",x2_t:"Offline OCR",x2_p:"Copy text from any scan, on the device.",x3_t:"ID card mode",x3_p:"Both sides of a card on one page.",x4_t:"Digital signature",x4_p:"Sign PDFs right on the screen.",faq_eyebrow:"Questions",faq_h2:"Good to know",q1:"Is Zigs & Drips free?",a1:"Yes. It is free to play with ads. Optional purchases remove the ads between levels or add coins.",q2:"Do I need an internet connection?",a2:"No. The puzzles work offline. Ads and purchases need a connection.",q3:"Which devices are supported?",a3:"Android phones and tablets running Android 7.0 or newer.",q4:"What data does the game collect?",a4:"Progress is stored on your device. Ads and analytics are handled by Google services; see the",privacy_link:"privacy policy",q5:"Does Xapture upload my documents?",a5:"No. Scanning, OCR and signing happen on your phone. Nothing is sent to a server.",q6:"I found a bug or have an idea.",a6:"Great! Use “Send feedback” in the game's settings or write to the address below.",c_h2:"Say hello",c_p:"Support, feedback and business questions.",f_zpriv:"Zigs & Drips privacy",f_xpriv:"Xapture privacy"},
+ tr:{nav_zigs:"Zigs & Drips",nav_faq:"SSS",nav_contact:"İletişim",hero_tag:"Android için yeni bulmaca oyunu",hero_h1:"Suyu böl. Her bardağı doldur.",hero_lead:"Yarımlar, çeyrekler ve renklerle ilgili sakin bir mantık bulmacası. Ayırıcıları ve rampaları yerleştir, musluğu aç ve planının tutmasını izle.",cta_play:"Google Play'den indir",cta_soon:"Yakında Google Play'de",cta_how:"Nasıl oynanır",hero_note:"Ücretsiz. 200 seviye, süre sınırı yok.",hero_note_soon:"Şu an kapalı testte. Yakında Google Play'de.",chip_first:"İlk denemede!",chip_cups:"Tüm bardaklar dolu",how_eyebrow:"Nasıl oynanır",how_h2:"Önce planla. Sonra suyu bırak.",s1_t:"Parçaları yerleştir",s1_p:"Ayırıcı akışı iki eşit yarıya böler. Rampa suyu sola ya da sağa kaydırır.",s2_t:"Musluğu aç",s2_p:"Suyun düşüşünü, bölünüşünü ve karışışını izle. Mavi ile sarı bardakta yeşil olur.",s3_t:"Her bardağı tam doldur",s3_p:"Ne bir damla fazla, ne bir damla eksik. İlk denemede çöz, üç yıldızı al.",feat_eyebrow:"Oyunun içinde",feat_h2:"Küçük bulmacalar, büyük “aha!”",f1_t:"7 bölüm, 200 seviye",f1_p:"Basit yarımlardan katman katman akıl oyunlarına.",f2_t:"9 mekanik",f2_p:"Renkler, süngerler, kapılar, tahterevalliler, filtreler, ısıtıcılar ve taşan bardaklar, teker teker.",f3_t:"Günün Bulmacası",f3_p:"Her gün yeni bir bulmaca, sürdürülecek bir seri ve toplanacak altınlar.",f4_t:"Süre yok, stres yok",f4_p:"İstediğin kadar düşün. Takıldığında ipucu ve akış önizlemesi.",f5_t:"İnternetsiz oyna",f5_p:"Bulmacalar bağlantı olmadan çalışır. Tek elle, dikey ekranda.",f6_t:"Altı dil",daily_eyebrow:"Yeni",daily_h2:"Her gün yeni bir bulmaca",daily_p:"Günün Bulmacası yalnızca öğrendiğin mekanikleri kullanır. Çöz, serini sürdür ve altın kazan.",x_detected:"Belge algılandı",x_eyebrow:"MileStone'dan bir uygulama daha",x_lead:"Telefonunu tamamen çevrimdışı çalışan bir belge tarayıcıya dönüştür. Bulut yok, hesap yok.",x1_t:"Akıllı tarama",x1_p:"Kenar algılama, perspektif düzeltme ve filtreler.",x2_t:"Çevrimdışı OCR",x2_p:"Taramadaki metni cihazında kopyala.",x3_t:"Kimlik kartı modu",x3_p:"Kartın iki yüzü tek sayfada.",x4_t:"Dijital imza",x4_p:"PDF'leri doğrudan ekranda imzala.",faq_eyebrow:"Sorular",faq_h2:"Bilmekte fayda var",q1:"Zigs & Drips ücretsiz mi?",a1:"Evet. Reklamlı ve ücretsiz oynanır. İsteğe bağlı satın almalar seviyeler arasındaki reklamları kaldırır ya da altın ekler.",q2:"İnternet bağlantısı gerekiyor mu?",a2:"Hayır. Bulmacalar internetsiz çalışır. Reklamlar ve satın almalar için bağlantı gerekir.",q3:"Hangi cihazlarda çalışıyor?",a3:"Android 7.0 ve üzeri telefon ve tabletlerde.",q4:"Oyun hangi verileri topluyor?",a4:"İlerlemen cihazında saklanır. Reklam ve analiz Google hizmetleriyle yapılır; ayrıntılar için",privacy_link:"gizlilik politikası",q5:"Xapture belgelerimi yüklüyor mu?",a5:"Hayır. Tarama, OCR ve imzalama telefonunda yapılır. Hiçbir şey sunucuya gönderilmez.",q6:"Bir hata buldum ya da bir fikrim var.",a6:"Harika! Oyunun ayarlarındaki “Geri bildirim gönder” düğmesini kullan ya da aşağıdaki adrese yaz.",c_h2:"Merhaba de",c_p:"Destek, geri bildirim ve iş birliği soruları.",f_zpriv:"Zigs & Drips gizlilik",f_xpriv:"Xapture gizlilik"}
+};
+
+function pick(){
+  try{const s=localStorage.getItem('lang'); if(s==='tr'||s==='en') return s;}catch(e){}
+  return (navigator.language||'en').toLowerCase().startsWith('tr')?'tr':'en';
+}
+function apply(lang){
+  const t=T[lang];
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n; if(t[k]!==undefined) el.textContent=t[k];});
+  const play=document.getElementById('zigsPlay');
+  if(!ZIGS_LIVE){
+    play.removeAttribute('href'); play.setAttribute('aria-disabled','true');
+    play.querySelector('span').textContent=t.cta_soon;
+    document.getElementById('zigsNote').textContent=t.hero_note_soon;
+  }
+  const shots=document.getElementById('shots'); shots.innerHTML='';
+  const alt = lang==='tr' ? 'Zigs & Drips ekran görüntüsü' : 'Zigs & Drips screenshot';
+  for(let i=1;i<=7;i++){const im=new Image(); im.src='assets/img/zigs-'+lang+'-'+i+'.webp'; im.alt=alt+' '+i; im.decoding='async'; im.width=220; im.height=391; shots.appendChild(im);}
+  document.getElementById('langBtn').textContent = lang==='tr' ? 'EN' : 'TR';
+}
+let lang=pick(); apply(lang);
+document.getElementById('langBtn').addEventListener('click',()=>{lang = lang==='tr'?'en':'tr'; try{localStorage.setItem('lang',lang)}catch(e){} apply(lang);});
+addEventListener('scroll',()=>document.querySelector('header').classList.toggle('scrolled',scrollY>8),{passive:true});
+</script>
 </body>
 </html>

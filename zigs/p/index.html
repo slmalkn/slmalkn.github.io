@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can you solve this on the first try? – Zigs &amp; Drips</title>
+<meta name="description" content="A friend sent you a water puzzle. Split the water and fill every cup exactly to its line.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFF8EC">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zigs &amp; Drips">
+<meta property="og:title" content="Can you solve this on the first try?">
+<meta property="og:description" content="A friend sent you a water puzzle 💧 Split the water, fill every cup exactly to its line.">
+<meta property="og:url" content="https://slmalkn.github.io/zigs/p/">
+<meta property="og:image" content="https://slmalkn.github.io/assets/img/og-puzzle.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An unsolved Zigs &amp; Drips puzzle">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Can you solve this on the first try?">
+<meta name="twitter:description" content="A friend sent you a water puzzle 💧">
+<meta name="twitter:image" content="https://slmalkn.github.io/assets/img/og-puzzle.jpg">
+<link rel="icon" type="image/png" href="/favicon.png">
+<!-- Puzzle page of the game's "Send to a friend" links (?k=CODE). Static: no cookies,
+     no tracking, nothing from other servers. The code is read here only for the
+     friend's number of tries; same format as game/water/share/share_code.gd. -->
+<style>
+@font-face{font-family:"Baloo 2";src:url("/assets/fonts/baloo2.woff") format("woff");font-weight:400 800;font-display:swap}
+:root{--cream:#FFF8EC;--paper:#FFFFFF;--ink:#1B2A4A;--muted:#5B6B86;--line:#EADFCB;--water:#2E8BEA;--water-deep:#1D69BF;--sky:#DCEBFB;--sun:#FFD84D}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{min-height:100vh;background:var(--cream);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:460px;margin:0 auto;padding:22px 20px 40px;text-align:center}
+.brand{font:800 24px/1 "Baloo 2",system-ui,sans-serif;text-decoration:none;color:var(--ink);display:inline-block;padding:6px 0}
+.brand b{color:var(--water)}
+.card{background:var(--paper);border:1.5px solid var(--line);border-radius:26px;margin-top:16px;overflow:hidden}
+.card img{display:block;width:100%;height:auto;aspect-ratio:1200/630;background:var(--sky)}
+.in{padding:22px 20px 26px}
+h1{font:800 clamp(27px,7.6vw,34px)/1.1 "Baloo 2",system-ui,sans-serif}
+.friend{display:inline-block;margin-top:14px;padding:7px 16px;border-radius:999px;background:var(--sun);font:700 18px/1.25 "Baloo 2",system-ui,sans-serif}
+.lead{margin-top:14px;color:var(--muted)}
+.btn{display:flex;align-items:center;justify-content:center;min-height:58px;padding:12px 20px;border-radius:18px;margin-top:14px;font:700 20px/1.2 "Baloo 2",system-ui,sans-serif;text-decoration:none}
+.btn:active{transform:translateY(2px)}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.blue{background:var(--water);color:#fff;box-shadow:0 5px 0 var(--water-deep)}
+.ghost{background:var(--paper);color:var(--ink);box-shadow:0 0 0 2px var(--line) inset}
+.buttons{margin-top:22px}
+.note{margin-top:18px;font-size:15px;color:var(--muted)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<a class="brand" href="/">Zigs <b>&amp; Drips</b></a>
+<div class="card">
+<img src="/assets/img/og-puzzle.jpg" width="1200" height="630" alt="">
+<div class="in">
+<h1 id="title">Can you solve this on the first try?</h1>
+<p class="friend" id="friend" hidden></p>
+<p class="lead" id="lead">A friend sent you a water puzzle: split the water and fill every cup exactly to its line.</p>
+<div class="buttons">
+<a class="btn blue" id="open" href="https://play.google.com/store/apps/details?id=com.slmalkn.waterpuzzle&amp;referrer=utm_source%3Dshare%26utm_campaign%3Dpuzzle" hidden>Open in the game</a>
+<a class="btn blue" id="play" href="https://play.google.com/store/apps/details?id=com.slmalkn.waterpuzzle&amp;referrer=utm_source%3Dshare%26utm_campaign%3Dpuzzle">Get it on Google Play</a>
+</div>
+<p class="note" id="note" hidden></p>
+</div>
+</div>
+</main>
+<script>
+(function () {
+  "use strict";
+  var T = {
+    en: {title: "Can you solve this on the first try?", one: "Your friend solved it on the first try", many: "Your friend solved it in %s tries",
+      lead: "A friend sent you a water puzzle: split the water and fill every cup exactly to its line.",
+      open: "Open in the game", play: "Get it on Google Play", free: "Free. After the install the puzzle opens by itself.",
+      android: "Game already installed but the puzzle does not open? Update it on Google Play.", ios: "The iPhone version is coming soon.",
+      desk: "Open this link on your Android phone to play the puzzle.", bad: "This link is incomplete. Ask your friend to send it again – or just play!"},
+    tr: {title: "Bunu ilk denemede çözebilir misin?", one: "Arkadaşın ilk denemede çözdü", many: "Arkadaşın %s denemede çözdü",
+      lead: "Arkadaşın sana bir su bulmacası gönderdi: suyu böl, her bardağı tam çizgisine kadar doldur.",
+      open: "Oyunda aç", play: "Google Play'den yükle", free: "Ücretsiz. Yükledikten sonra bulmaca kendiliğinden açılır.",
+      android: "Oyun yüklü ama bulmaca açılmıyor mu? Oyunu Google Play'den güncelle.", ios: "iPhone sürümü yakında.",
+      desk: "Bulmacayı oynamak için bu bağlantıyı Android telefonunda aç.", bad: "Bu bağlantı eksik. Arkadaşından yeniden göndermesini iste – ya da hemen oyna!"},
+    de: {title: "Schaffst du das im ersten Versuch?", one: "Dein Freund hat es im ersten Versuch gelöst", many: "Dein Freund hat es in %s Versuchen gelöst",
+      lead: "Ein Wasserrätsel für dich: Teile das Wasser und fülle jeden Becher genau bis zur Linie.",
+      open: "Im Spiel öffnen", play: "Bei Google Play laden", free: "Kostenlos. Nach der Installation öffnet sich das Rätsel von selbst.",
+      android: "Spiel installiert, aber das Rätsel öffnet sich nicht? Aktualisiere es bei Google Play.", ios: "Die iPhone-Version kommt bald.",
+      desk: "Öffne diesen Link auf deinem Android-Handy, um das Rätsel zu spielen.", bad: "Dieser Link ist unvollständig. Lass ihn dir noch einmal schicken – oder spiel einfach los!"},
+    es: {title: "¿Puedes resolverlo al primer intento?", one: "Tu amigo lo resolvió al primer intento", many: "Tu amigo lo resolvió en %s intentos",
+      lead: "Un amigo te envió un puzle de agua: divide el agua y llena cada vaso justo hasta su línea.",
+      open: "Abrir en el juego", play: "Descargar en Google Play", free: "Gratis. Tras la instalación, el puzle se abre solo.",
+      android: "¿Tienes el juego y el puzle no se abre? Actualízalo en Google Play.", ios: "La versión para iPhone llegará pronto.",
+      desk: "Abre este enlace en tu teléfono Android para jugar.", bad: "Este enlace está incompleto. Pide a tu amigo que lo envíe otra vez, ¡o juega ya!"},
+    fr: {title: "Tu peux le résoudre du premier coup ?", one: "Ton ami l'a résolu du premier coup", many: "Ton ami l'a résolu en %s essais",
+      lead: "Un ami t'a envoyé un puzzle d'eau : divise l'eau et remplis chaque verre pile jusqu'au trait.",
+      open: "Ouvrir dans le jeu", play: "Télécharger sur Google Play", free: "Gratuit. Après l'installation, le puzzle s'ouvre tout seul.",
+      android: "Le jeu est installé mais le puzzle ne s'ouvre pas ? Mets-le à jour sur Google Play.", ios: "La version iPhone arrive bientôt.",
+      desk: "Ouvre ce lien sur ton téléphone Android pour jouer.", bad: "Ce lien est incomplet. Demande à ton ami de le renvoyer – ou joue tout de suite !"},
+    pt: {title: "Você resolve isto na primeira tentativa?", one: "Seu amigo resolveu na primeira tentativa", many: "Seu amigo resolveu em %s tentativas",
+      lead: "Um amigo enviou um puzzle de água: divida a água e encha cada copo exatamente até a linha.",
+      open: "Abrir no jogo", play: "Baixar no Google Play", free: "Grátis. Depois da instalação, o puzzle abre sozinho.",
+      android: "O jogo está instalado, mas o puzzle não abre? Atualize no Google Play.", ios: "A versão para iPhone chega em breve.",
+      desk: "Abra este link no seu celular Android para jogar.", bad: "Este link está incompleto. Peça ao seu amigo para enviar de novo – ou jogue já!"}
+  };
+  var STORE = "https://play.google.com/store/apps/details?id=com.slmalkn.waterpuzzle";
+  var ABC = "0123456789abcdefghjkmnpqrstvwxyz";
+
+  // share_code.gd: {state: "ok" | "broken" | "newer", tries}
+  function read(code) {
+    if (!/^[0-9a-z]{1,40}$/.test(code)) return {state: "broken"};
+    var digits = [], i;
+    for (i = 0; i < code.length; i++) {
+      var d = ABC.indexOf(code.charAt(i));
+      if (d < 0) return {state: "broken"};
+      digits.push(d);
+    }
+    if (digits[0] > 1) return {state: "newer"};
+    var daily = code.length === 11, bits = daily ? 17 : 15;
+    if (digits[0] !== 1 || (!daily && code.length !== 8)) return {state: "broken"};
+    var v = 0;  // at most 50 bits: exact in a double
+    for (i = 1; i < digits.length; i++) v = v * 32 + digits[i];
+    var size = Math.pow(2, bits), payload = Math.floor(v / size);
+    if (v - payload * size !== check(payload, size)) return {state: "broken"};
+    var tries = payload % 128;
+    return tries > 99 ? {state: "broken"} : {state: "ok", tries: tries};
+  }
+  function check(payload, size) {
+    var h = 2166136261, s = "zd1:" + payload;
+    for (var i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
+    h ^= h >>> 15;
+    return (h >>> 0) % size;
+  }
+  window.readPuzzleCode = read;
+
+  var lang = "en", list = navigator.languages || [navigator.language || "en"];
+  for (var i = 0; i < list.length; i++) {
+    var l = String(list[i]).slice(0, 2).toLowerCase();
+    if (T.hasOwnProperty(l)) { lang = l; break; }
+  }
+  var t = T[lang];
+  function el(id) { return document.getElementById(id); }
+  function put(id, text) { var e = el(id); e.textContent = text; e.hidden = false; }
+
+  var m = /[?&]k=([^&#]*)/.exec(location.search);
+  var code = (m ? m[1] : "").toLowerCase();
+  var p = read(code);
+  var usable = p.state !== "broken";
+  var ua = navigator.userAgent;
+  var android = /Android/i.test(ua);
+  var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  // The code goes on only after the check above: letters and digits, nothing else.
+  // utm_*: Play Console acquisition report. zdp: read by the game after the install.
+  var store = STORE + "&referrer=" + encodeURIComponent("utm_source=share&utm_campaign=puzzle" + (usable ? "&zdp=" + code : ""));
+
+  document.documentElement.lang = lang;
+  document.title = t.title + " – Zigs & Drips";
+  put("title", t.title);
+  put("lead", t.lead);
+  put("play", t.play);
+  el("play").href = store;
+  if (p.state === "ok" && p.tries > 0)
+    put("friend", p.tries === 1 ? t.one : t.many.replace("%s", p.tries > 98 ? "99+" : String(p.tries)));
+  if (!usable) {
+    put("lead", t.bad);
+  } else if (android) {
+    put("open", t.open);
+    // For browsers inside other apps, which do not follow App Links by themselves.
+    el("open").href = "intent://slmalkn.github.io/zigs/p/?k=" + code + "#Intent;scheme=https;package=com.slmalkn.waterpuzzle;" +
+      "S.browser_fallback_url=" + encodeURIComponent(store) + ";end";
+    el("play").className = "btn ghost";
+    put("note", t.free + " " + t.android);
+  }
+  if (ios) {
+    el("play").hidden = true;
+    put("note", t.ios);
+  } else if (!android && usable) {
+    put("note", t.desk);
+  }
+})();
+</script>
+</body>
+</html>

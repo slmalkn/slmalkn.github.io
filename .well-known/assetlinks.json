@@ -1,0 +1,16 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.slmalkn.waterpuzzle",
+      "sha256_cert_fingerprints": [
+        "08:28:AA:82:A8:5E:0E:29:8E:5C:DD:51:4E:B3:7A:10:3D:94:92:91:5D:64:01:64:1F:61:16:4B:4E:16:66:7B",
+        "C4:F1:AD:DE:EC:90:6D:2F:78:F4:0B:29:D3:E4:37:CB:B7:F9:1B:D8:30:B8:52:29:A4:52:D8:CD:7C:E2:D2:DB",
+        "DC:83:B8:C3:8C:6F:11:FA:FE:68:EC:F8:D3:93:F1:A1:87:9D:53:BF:5B:B3:02:98:EF:27:D0:D3:49:E0:45:64"
+      ]
+    }
+  }
+]

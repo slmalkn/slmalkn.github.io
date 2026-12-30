@@ -63,6 +63,7 @@ h1{font:800 clamp(27px,7.6vw,34px)/1.1 "Baloo 2",system-ui,sans-serif}
 <div class="buttons">
 <a class="btn blue" id="web" href="../play/" hidden>Play in the browser</a>
 <a class="btn blue" id="open" href="https://play.google.com/store/apps/details?id=com.slmalkn.waterpuzzle&amp;referrer=utm_source%3Dshare%26utm_campaign%3Dpuzzle" hidden>Open in the game</a>
+<a class="btn ghost" id="appstore" href="https://apps.apple.com/app/id6849181957" hidden>Download on the App Store</a>
 <a class="btn blue" id="play" href="https://play.google.com/store/apps/details?id=com.slmalkn.waterpuzzle&amp;referrer=utm_source%3Dshare%26utm_campaign%3Dpuzzle">Get it on Google Play</a>
 </div>
 <a class="quiet" id="quiet" href="../play/" hidden></a>
@@ -83,36 +84,40 @@ h1{font:800 clamp(27px,7.6vw,34px)/1.1 "Baloo 2",system-ui,sans-serif}
   var T = {
     en: {title: "Can you solve this on the first try?", one: "Your friend solved it on the first try", many: "Your friend solved it in %s tries",
       lead: "A friend sent you a water puzzle: split the water and fill every cup exactly to its line.",
-      open: "Open in the game", play: "Get it on Google Play", free: "Free. After the install the puzzle opens by itself.",
+      open: "Open in the game", play: "Get it on Google Play", apple: "Download on the App Store", free: "Free. After the install the puzzle opens by itself.",
       android: "Game already installed but the puzzle does not open? Update it on Google Play.", web: "Play in the browser",
       none: "Free, nothing to install.", quiet: "or play it in the browser", bad: "This link is incomplete. Ask your friend to send it again – or just play!"},
     tr: {title: "Bunu ilk denemede çözebilir misin?", one: "Arkadaşın ilk denemede çözdü", many: "Arkadaşın %s denemede çözdü",
       lead: "Arkadaşın sana bir su bulmacası gönderdi: suyu böl, her bardağı tam çizgisine kadar doldur.",
-      open: "Oyunda aç", play: "Google Play'den yükle", free: "Ücretsiz. Yükledikten sonra bulmaca kendiliğinden açılır.",
+      open: "Oyunda aç", play: "Google Play'den yükle", apple: "App Store'dan indir", free: "Ücretsiz. Yükledikten sonra bulmaca kendiliğinden açılır.",
       android: "Oyun yüklü ama bulmaca açılmıyor mu? Oyunu Google Play'den güncelle.", web: "Tarayıcıda oyna",
       none: "Ücretsiz, bir şey kurman gerekmez.", quiet: "ya da tarayıcıda oyna", bad: "Bu bağlantı eksik. Arkadaşından yeniden göndermesini iste – ya da hemen oyna!"},
     de: {title: "Schaffst du das im ersten Versuch?", one: "Dein Freund hat es im ersten Versuch gelöst", many: "Dein Freund hat es in %s Versuchen gelöst",
       lead: "Ein Wasserrätsel für dich: Teile das Wasser und fülle jeden Becher genau bis zur Linie.",
-      open: "Im Spiel öffnen", play: "Bei Google Play laden", free: "Kostenlos. Nach der Installation öffnet sich das Rätsel von selbst.",
+      open: "Im Spiel öffnen", play: "Bei Google Play laden", apple: "Im App Store laden", free: "Kostenlos. Nach der Installation öffnet sich das Rätsel von selbst.",
       android: "Spiel installiert, aber das Rätsel öffnet sich nicht? Aktualisiere es bei Google Play.", web: "Im Browser spielen",
       none: "Kostenlos, ohne Installation.", quiet: "oder im Browser spielen", bad: "Dieser Link ist unvollständig. Lass ihn dir noch einmal schicken – oder spiel einfach los!"},
     es: {title: "¿Puedes resolverlo al primer intento?", one: "Tu amigo lo resolvió al primer intento", many: "Tu amigo lo resolvió en %s intentos",
       lead: "Un amigo te envió un puzle de agua: divide el agua y llena cada vaso justo hasta su línea.",
-      open: "Abrir en el juego", play: "Descargar en Google Play", free: "Gratis. Tras la instalación, el puzle se abre solo.",
+      open: "Abrir en el juego", play: "Descargar en Google Play", apple: "Descargar en el App Store", free: "Gratis. Tras la instalación, el puzle se abre solo.",
       android: "¿Tienes el juego y el puzle no se abre? Actualízalo en Google Play.", web: "Jugar en el navegador",
       none: "Gratis, sin instalar nada.", quiet: "o juega en el navegador", bad: "Este enlace está incompleto. Pide a tu amigo que lo envíe otra vez, ¡o juega ya!"},
     fr: {title: "Tu peux le résoudre du premier coup ?", one: "Ton ami l'a résolu du premier coup", many: "Ton ami l'a résolu en %s essais",
       lead: "Un ami t'a envoyé un puzzle d'eau : divise l'eau et remplis chaque verre pile jusqu'au trait.",
-      open: "Ouvrir dans le jeu", play: "Télécharger sur Google Play", free: "Gratuit. Après l'installation, le puzzle s'ouvre tout seul.",
+      open: "Ouvrir dans le jeu", play: "Télécharger sur Google Play", apple: "Télécharger dans l'App Store", free: "Gratuit. Après l'installation, le puzzle s'ouvre tout seul.",
       android: "Le jeu est installé mais le puzzle ne s'ouvre pas ? Mets-le à jour sur Google Play.", web: "Jouer dans le navigateur",
       none: "Gratuit, rien à installer.", quiet: "ou joue dans le navigateur", bad: "Ce lien est incomplet. Demande à ton ami de le renvoyer – ou joue tout de suite !"},
     pt: {title: "Você resolve isto na primeira tentativa?", one: "Seu amigo resolveu na primeira tentativa", many: "Seu amigo resolveu em %s tentativas",
       lead: "Um amigo enviou um puzzle de água: divida a água e encha cada copo exatamente até a linha.",
-      open: "Abrir no jogo", play: "Baixar no Google Play", free: "Grátis. Depois da instalação, o puzzle abre sozinho.",
+      open: "Abrir no jogo", play: "Baixar no Google Play", apple: "Baixar na App Store", free: "Grátis. Depois da instalação, o puzzle abre sozinho.",
       android: "O jogo está instalado, mas o puzzle não abre? Atualize no Google Play.", web: "Jogar no navegador",
       none: "Grátis, sem instalar nada.", quiet: "ou jogue no navegador", bad: "Este link está incompleto. Peça ao seu amigo para enviar de novo – ou jogue já!"}
   };
   var STORE = "https://play.google.com/store/apps/details?id=com.slmalkn.waterpuzzle";
+  // false until the game is live in the App Store. true = iPhone and iPad also get the
+  // App Store button and Safari's own banner (it says "Open" when the game is installed).
+  // A web page cannot see whether an app is installed, so the button is always there.
+  var IOS_LIVE = false, APP_ID = "6849181957";
   var ABC = "0123456789abcdefghjkmnpqrstvwxyz";
 
   // share_code.gd: {state: "ok" | "broken" | "newer", tries}
@@ -192,9 +197,16 @@ h1{font:800 clamp(27px,7.6vw,34px)/1.1 "Baloo 2",system-ui,sans-serif}
     el("play").className = "btn ghost";
     el("play").hidden = ios;
     put("note", t.none);
+    if (ios && IOS_LIVE) {
+      put("appstore", t.apple);
+      var meta = document.createElement("meta");
+      meta.name = "apple-itunes-app";
+      meta.content = "app-id=" + APP_ID;
+      document.head.appendChild(meta);
+    }
   }
   count(android ? "android" : "visit");
-  [["open", "open"], ["play", "play"], ["web", "web"], ["quiet", "web"]].forEach(function (b) {
+  [["open", "open"], ["play", "play"], ["web", "web"], ["appstore", "appstore"], ["quiet", "web"]].forEach(function (b) {
     el(b[0]).addEventListener("click", function () { count(b[1]); });
   });
 })();

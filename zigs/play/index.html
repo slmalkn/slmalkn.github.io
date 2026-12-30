@@ -107,7 +107,11 @@ body{background:linear-gradient(#c9e8fb,#dfe3fb)}
   // MAX_SCALE: a 3x screen gets 2x pixels, the picture stays sharp and costs half.
   var MAX_SCALE = 2;
   function layout() {
-    var w = window.innerWidth, h = window.innerHeight, wide = w / h > 0.68, m = 0, x = 0, y = 0;
+    var w = window.innerWidth, h = window.innerHeight;
+    // Narrow frame on another site (itch.io, 450 x 850): a strip under the game for the
+    // host's fullscreen button, which would lie on the eye button.
+    if (window.self !== window.top && !touch && w <= 520 && h >= w * 16 / 9 + 44) h = Math.max(Math.round(w * 16 / 9), h - 50);
+    var wide = w / h > 0.68, m = 0, x = 0, y = 0;
     if (wide) {
       m = h > 700 ? 20 : 8;
       var fh = Math.min(h - 2 * m, 1280), fw = Math.round(fh * 0.5625);

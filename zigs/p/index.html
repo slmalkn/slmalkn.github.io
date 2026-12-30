@@ -22,8 +22,8 @@
 <meta name="twitter:description" content="A friend sent you a water puzzle 💧">
 <meta name="twitter:image" content="https://slmalkn.github.io/assets/img/og-puzzle.jpg">
 <link rel="icon" type="image/png" href="/favicon.png">
-<!-- Puzzle page of the game's "Send to a friend" links (?k=CODE). Static: no cookies,
-     no tracking, nothing from other servers. The code is read here only for the
+<!-- Puzzle page of the game's "Send to a friend" links (?k=CODE). Static: no
+     cookies. Visits and clicks are counted only when COUNTER holds a GoatCounter code. The code is read here only for the
      friend's number of tries; same format as game/water/share/share_code.gd. -->
 <style>
 @font-face{font-family:"Baloo 2";src:url("/assets/fonts/baloo2.woff") format("woff");font-weight:400 800;font-display:swap}
@@ -73,6 +73,13 @@ h1{font:800 clamp(27px,7.6vw,34px)/1.1 "Baloo 2",system-ui,sans-serif}
 <script>
 (function () {
   "use strict";
+  // GoatCounter code, "" = off. "share-visit", "share-android", "share-web", ...
+  var COUNTER = "", SOURCE = "share";
+  function count(what) {
+    if (!COUNTER) return;
+    var u = "https://" + COUNTER + ".goatcounter.com/count?e=true&p=" + SOURCE + "-" + what + "&t=" + SOURCE + "%20" + what + "&rnd=" + Date.now();
+    try { fetch(u, {mode: "no-cors", keepalive: true, credentials: "omit", referrerPolicy: "no-referrer"}).catch(function () {}); } catch (e) { new Image().src = u; }
+  }
   var T = {
     en: {title: "Can you solve this on the first try?", one: "Your friend solved it on the first try", many: "Your friend solved it in %s tries",
       lead: "A friend sent you a water puzzle: split the water and fill every cup exactly to its line.",
@@ -186,6 +193,10 @@ h1{font:800 clamp(27px,7.6vw,34px)/1.1 "Baloo 2",system-ui,sans-serif}
     el("play").hidden = ios;
     put("note", t.none);
   }
+  count(android ? "android" : "visit");
+  [["open", "open"], ["play", "play"], ["web", "web"], ["quiet", "web"]].forEach(function (b) {
+    el(b[0]).addEventListener("click", function () { count(b[1]); });
+  });
 })();
 </script>
 </body>

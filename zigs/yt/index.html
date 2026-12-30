@@ -13,8 +13,22 @@
 <meta property="og:url" content="https://slmalkn.github.io/zigs/yt">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/favicon.png">
-<!-- Android: Google Play first. Other devices: the browser version first.
-     Clicks are counted only when COUNTER holds a GoatCounter code: no cookies. -->
+<!-- Android: straight to Google Play. Other devices: two buttons, the browser first.
+     Visits and clicks are counted only when COUNTER holds a GoatCounter code: no cookies. -->
+<script>
+var COUNTER = "", SOURCE = "youtube", ANDROID = /Android/i.test(navigator.userAgent);
+// "youtube-visit", "youtube-android", "youtube-play", "youtube-web", ...
+function count(what) {
+  if (!COUNTER) return;
+  var u = "https://" + COUNTER + ".goatcounter.com/count?e=true&p=" + SOURCE + "-" + what + "&t=" + SOURCE + "%20" + what + "&rnd=" + Date.now();
+  try { fetch(u, {mode: "no-cors", keepalive: true, credentials: "omit", referrerPolicy: "no-referrer"}).catch(function () {}); } catch (e) { new Image().src = u; }
+}
+count(ANDROID ? "android" : "visit");
+if (ANDROID) {
+  document.documentElement.className = "android";
+  location.replace("https://play.google.com/store/apps/details?id=com.slmalkn.waterpuzzle&referrer=utm_source%3Dyoutube%26utm_medium%3Dsocial");
+}
+</script>
 <style>
 @font-face{font-family:"Baloo 2";src:url("/assets/fonts/baloo2.woff") format("woff");font-weight:400 800;font-display:swap}
 :root{--cream:#FFF8EC;--paper:#FFFFFF;--ink:#1B2A4A;--muted:#5B6B86;--line:#EADFCB;--water:#2E8BEA;--water-deep:#1D69BF;--sky:#DCEBFB;--sun:#FFD84D}
@@ -40,18 +54,20 @@ h1{font:800 clamp(27px,7.6vw,34px)/1.1 "Baloo 2",system-ui,sans-serif}
 .note{margin-top:18px;font-size:15px;color:var(--muted)}
 [hidden]{display:none!important}
 </style>
+<style>#go{display:none;margin-top:30vh;line-height:2}#go a{color:var(--water-deep);font-weight:700}.android #go{display:block}.android .card{display:none}</style>
 </head>
 <body>
 <main>
 <a class="brand" href="/">Zigs <b>&amp; Drips</b></a>
+<p id="go"><span id="gotext">Opening Google Play…</span><br><a id="golink" href="https://play.google.com/store/apps/details?id=com.slmalkn.waterpuzzle&amp;referrer=utm_source%3Dyoutube%26utm_medium%3Dsocial">Tap here if nothing happens</a></p>
 <div class="card">
 <img src="/assets/img/og-zigs.jpg" width="1200" height="630" alt="">
 <div class="in">
 <h1 id="title">Split the water. Fill every cup.</h1>
 <p class="lead" id="lead">A calm logic puzzle: split the water, mix colors and fill every cup exactly to its line.</p>
 <div class="buttons" id="buttons">
-<a class="btn blue" id="play" href="https://play.google.com/store/apps/details?id=com.slmalkn.waterpuzzle&amp;referrer=utm_source%3Dyoutube%26utm_medium%3Dsocial">Get it on Google Play</a>
-<a class="btn ghost" id="web" href="/zigs/play/">Play in the browser</a>
+<a class="btn blue" id="web" href="/zigs/play/">Play in the browser</a>
+<a class="btn ghost" id="play" href="https://play.google.com/store/apps/details?id=com.slmalkn.waterpuzzle&amp;referrer=utm_source%3Dyoutube%26utm_medium%3Dsocial">Get it on Google Play</a>
 </div>
 <p class="note" id="note">Browser demo: 40 levels, nothing to install. Full game: 249 levels, free on Google Play.</p>
 </div>
@@ -60,14 +76,13 @@ h1{font:800 clamp(27px,7.6vw,34px)/1.1 "Baloo 2",system-ui,sans-serif}
 <script>
 (function () {
   "use strict";
-  var COUNTER = "", SOURCE = "youtube";
   var T = {
-    en: {h: "Split the water. Fill every cup.", lead: "A calm logic puzzle: split the water, mix colors and fill every cup exactly to its line.", play: "Get it on Google Play", web: "Play in the browser", note: "Browser demo: 40 levels, nothing to install. Full game: 249 levels, free on Google Play."},
-    tr: {h: "Suyu böl, bardakları doldur.", lead: "Sakin bir mantık bulmacası: suyu böl, renkleri karıştır, her bardağı tam çizgisine kadar doldur.", play: "Google Play'den yükle", web: "Tarayıcıda oyna", note: "Tarayıcı demosu: 40 seviye, kurulum yok. Tam oyun: 249 seviye, Google Play'de ücretsiz."},
-    de: {h: "Teile das Wasser. Fülle jeden Becher.", lead: "Ein ruhiges Logikrätsel: Teile das Wasser, mische Farben und fülle jeden Becher genau bis zur Linie.", play: "Bei Google Play laden", web: "Im Browser spielen", note: "Browser-Demo: 40 Level, ohne Installation. Volles Spiel: 249 Level, kostenlos bei Google Play."},
-    es: {h: "Divide el agua. Llena cada vaso.", lead: "Un puzle de lógica tranquilo: divide el agua, mezcla colores y llena cada vaso justo hasta su línea.", play: "Descargar en Google Play", web: "Jugar en el navegador", note: "Demo en el navegador: 40 niveles, sin instalar nada. Juego completo: 249 niveles, gratis en Google Play."},
-    fr: {h: "Divise l'eau. Remplis chaque verre.", lead: "Un puzzle logique tout en calme : divise l'eau, mélange les couleurs et remplis chaque verre pile jusqu'au trait.", play: "Télécharger sur Google Play", web: "Jouer dans le navigateur", note: "Démo dans le navigateur : 40 niveaux, rien à installer. Jeu complet : 249 niveaux, gratuit sur Google Play."},
-    pt: {h: "Divida a água. Encha cada copo.", lead: "Um puzzle de lógica tranquilo: divida a água, misture cores e encha cada copo exatamente até a linha.", play: "Baixar no Google Play", web: "Jogar no navegador", note: "Demo no navegador: 40 níveis, sem instalar nada. Jogo completo: 249 níveis, grátis no Google Play."}
+    en: {go: "Opening Google Play…", tap: "Tap here if nothing happens", h: "Split the water. Fill every cup.", lead: "A calm logic puzzle: split the water, mix colors and fill every cup exactly to its line.", play: "Get it on Google Play", web: "Play in the browser", note: "Browser demo: 40 levels, nothing to install. Full game: 249 levels, free on Google Play."},
+    tr: {go: "Google Play açılıyor…", tap: "Açılmazsa buraya dokun", h: "Suyu böl, bardakları doldur.", lead: "Sakin bir mantık bulmacası: suyu böl, renkleri karıştır, her bardağı tam çizgisine kadar doldur.", play: "Google Play'den yükle", web: "Tarayıcıda oyna", note: "Tarayıcı demosu: 40 seviye, kurulum yok. Tam oyun: 249 seviye, Google Play'de ücretsiz."},
+    de: {go: "Google Play wird geöffnet…", tap: "Tippe hier, falls nichts passiert", h: "Teile das Wasser. Fülle jeden Becher.", lead: "Ein ruhiges Logikrätsel: Teile das Wasser, mische Farben und fülle jeden Becher genau bis zur Linie.", play: "Bei Google Play laden", web: "Im Browser spielen", note: "Browser-Demo: 40 Level, ohne Installation. Volles Spiel: 249 Level, kostenlos bei Google Play."},
+    es: {go: "Abriendo Google Play…", tap: "Toca aquí si no pasa nada", h: "Divide el agua. Llena cada vaso.", lead: "Un puzle de lógica tranquilo: divide el agua, mezcla colores y llena cada vaso justo hasta su línea.", play: "Descargar en Google Play", web: "Jugar en el navegador", note: "Demo en el navegador: 40 niveles, sin instalar nada. Juego completo: 249 niveles, gratis en Google Play."},
+    fr: {go: "Ouverture de Google Play…", tap: "Touche ici si rien ne se passe", h: "Divise l'eau. Remplis chaque verre.", lead: "Un puzzle logique tout en calme : divise l'eau, mélange les couleurs et remplis chaque verre pile jusqu'au trait.", play: "Télécharger sur Google Play", web: "Jouer dans le navigateur", note: "Démo dans le navigateur : 40 niveaux, rien à installer. Jeu complet : 249 niveaux, gratuit sur Google Play."},
+    pt: {go: "Abrindo o Google Play…", tap: "Toque aqui se nada acontecer", h: "Divida a água. Encha cada copo.", lead: "Um puzzle de lógica tranquilo: divida a água, misture cores e encha cada copo exatamente até a linha.", play: "Baixar no Google Play", web: "Jogar no navegador", note: "Demo no navegador: 40 níveis, sem instalar nada. Jogo completo: 249 níveis, grátis no Google Play."}
   };
   function el(id) { return document.getElementById(id); }
   var lang = "en", list = navigator.languages || [navigator.language || "en"];
@@ -79,16 +94,7 @@ h1{font:800 clamp(27px,7.6vw,34px)/1.1 "Baloo 2",system-ui,sans-serif}
   document.documentElement.lang = lang;
   el("title").textContent = t.h; el("lead").textContent = t.lead; el("note").textContent = t.note;
   el("play").textContent = t.play; el("web").textContent = t.web;
-  if (!/Android/i.test(navigator.userAgent)) {
-    el("buttons").insertBefore(el("web"), el("play"));
-    el("web").className = "btn blue"; el("play").className = "btn ghost";
-  }
-  // Event names: "youtube-play", "youtube-web", ...
-  function count(what) {
-    if (!COUNTER) return;
-    var u = "https://" + COUNTER + ".goatcounter.com/count?e=true&p=" + SOURCE + "-" + what + "&t=" + SOURCE + "%20" + what + "&rnd=" + Date.now();
-    try { fetch(u, {mode: "no-cors", keepalive: true, credentials: "omit"}).catch(function () {}); } catch (e) { new Image().src = u; }
-  }
+  el("gotext").textContent = t.go; el("golink").textContent = t.tap;
   ["play", "web"].forEach(function (id) { el(id).addEventListener("click", function () { count(id); }); });
 })();
 </script>
